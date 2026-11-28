@@ -17,8 +17,8 @@ from typing import Any
 def test(
   classifier: Classifier,
   test_ds: RadicalDataset
-) -> tuple[np.ndarray, np.ndarray, float]:
-  start = time.time()
+) -> tuple[np.ndarray, np.ndarray, int]:
+  start = time.time_ns()
   images = test_ds.x.float().div_(255.0)
 
   y_true = test_ds.y.numpy().astype(int)
@@ -26,7 +26,7 @@ def test(
   probs = classifier.predict_proba(images).numpy()
   y_pred = (probs >= config.THRESHOLD).astype(int)
 
-  end = time.time()
+  end = time.time_ns()
   return y_true, y_pred, end - start
 
 
@@ -45,10 +45,10 @@ def log_test(
   y_true: np.ndarray,
   y_pred: np.ndarray,
   classifier_type: str,
-  duration: float,
+  duration: int,
   log_dir: Path
 ) -> None:
-  log_file = log_dir / f"{classifier_type}-{datetime.now()}.json"
+  log_file = log_dir / f"{classifier_type}-{time.time_ns()}.json"
   metrics = evaluate_predictions(y_true, y_pred)
   metrics = round_metrics(metrics)
   log = json.dumps(
