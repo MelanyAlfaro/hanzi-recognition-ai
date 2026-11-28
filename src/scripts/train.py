@@ -19,12 +19,12 @@ def train(
 ) -> None:
   print(f"Training {classifier_type} classifier")
 
-  start = time.time()
+  start = time.time_ns()
   classifier.fit(train_ds=train_ds, val_ds=val_ds)
-  end = time.time()
+  end = time.time_ns()
   elapsed = end - start
 
-  print(f"Trained in {elapsed:.5}s")
+  print(f"Trained in {elapsed}ns")
 
   weights_path = out_dir / f"{classifier_type}.pt"
   log_path = out_dir / f"{classifier_type}.json"
@@ -36,7 +36,7 @@ def train(
       "model": classifier_type,
       "n_labels": classifier.n_labels,
       "n_params": classifier.count_parameters(),
-      "train_seconds": round(elapsed, 4),
+      "train_ns": elapsed,
       "weights": str(weights_path),
       "config": {
         "epochs": config.EPOCHS, "batch_size": config.BATCH_SIZE,
