@@ -18,6 +18,7 @@ def test(
   classifier: Classifier,
   test_ds: RadicalDataset
 ) -> tuple[np.ndarray, np.ndarray, int]:
+  config.apply_seed()
   start = time.time_ns()
   images = test_ds.x.float().div_(255.0)
 
