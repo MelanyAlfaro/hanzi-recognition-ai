@@ -95,3 +95,7 @@ def apply_seed(seed: int = SEED) -> None:
 
 
 apply_seed()
+
+## Decimal places for metrics results 
+
+METRICS_DECIMALS = 8
