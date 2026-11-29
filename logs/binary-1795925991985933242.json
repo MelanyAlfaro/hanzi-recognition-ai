@@ -1,0 +1,76 @@
+{
+  "classifier_type": "binary",
+  "time": 321513954,
+  "metrics:": {
+    "n_samples": 700,
+    "precision_per_radical": [
+      1.0,
+      0.0280112,
+      1.0,
+      0.0
+    ],
+    "recall_per_radical": [
+      1.0,
+      0.02857143,
+      1.0,
+      0.0
+    ],
+    "f1_per_radical": [
+      1.0,
+      0.02828854,
+      1.0,
+      0.0
+    ],
+    "confusion_per_radical": [
+      [
+        [
+          350,
+          0
+        ],
+        [
+          0,
+          350
+        ]
+      ],
+      [
+        [
+          3,
+          347
+        ],
+        [
+          340,
+          10
+        ]
+      ],
+      [
+        [
+          350,
+          0
+        ],
+        [
+          0,
+          350
+        ]
+      ],
+      [
+        [
+          159,
+          191
+        ],
+        [
+          350,
+          0
+        ]
+      ]
+    ],
+    "precision_macro": 0.5070028,
+    "precision_micro": 0.56891026,
+    "recall_macro": 0.50714286,
+    "recall_micro": 0.50714286,
+    "f1_macro": 0.50707214,
+    "f1_micro": 0.53625378,
+    "hamming_loss": 0.43857143,
+    "exact_match": 0.00428571,
+    "jaccard_samples": 0.37738095
+  }
+}

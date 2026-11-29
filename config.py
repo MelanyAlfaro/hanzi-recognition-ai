@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 FONTS_DIR = ROOT / "data" / "fonts"            # .ttf/.ttc files used to draw characters
 PROCESSED_DIR = ROOT / "data" / "processed"    # generated dataset (images, labels)
 RESULTS_DIR = ROOT / "results"                 # saved metrics, figures
+LOGS_DIR = ROOT / "logs"                       # logs for tests
 
 # ----------------------------------------------------------------------
 # Dataset Output file names
@@ -70,9 +71,31 @@ THRESHOLD = 0.5
 # Models and data must be moved to this device with .to(config.DEVICE).
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
+# Name the types of classifiers
+BINARY = "binary"
+UNIFIED = "unified"
+
 # When True, the trainer prints tensor shapes and loss for every batch of the first epoch.
 DEBUG = True
 
 # Learning-rate warmup: the first epochs use a much smaller learning rate
 WARMUP_EPOCHS = 2            # 0 disables warmup
 WARMUP_START_FACTOR = 1e-3   # first epoch uses LEARNING_RATE * 1e-3
+
+# Set the seed for everything so it is all the same
+import random
+import numpy as np
+
+
+def apply_seed(seed: int = SEED) -> None:
+  random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+  torch.cuda.manual_seed_all(seed)
+  torch.backends.cudnn.deterministic = True
+  torch.backends.cudnn.benchmark = False
+
+
+apply_seed()
+
+## Decimal places for metrics results 
+
+METRICS_DECIMALS = 8
