@@ -1,0 +1,15 @@
+{
+  "model": "binary",
+  "n_labels": 4,
+  "n_params": 2191364,
+  "train_ns": 109048808045,
+  "weights": "/content/hanzi-recognition-ai/results/binary.pt",
+  "config": {
+    "epochs": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "img_size": 64,
+    "seed": 42,
+    "threshold": 0.5
+  }
+}

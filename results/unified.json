@@ -1,0 +1,15 @@
+{
+  "model": "unified",
+  "n_labels": 4,
+  "n_params": 548228,
+  "train_ns": 24699151709,
+  "weights": "/content/hanzi-recognition-ai/results/unified.pt",
+  "config": {
+    "epochs": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "img_size": 64,
+    "seed": 42,
+    "threshold": 0.5
+  }
+}
