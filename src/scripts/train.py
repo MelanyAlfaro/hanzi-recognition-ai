@@ -1,14 +1,17 @@
-"""Train a model with the dataset."""
 
-import config
+"""Train and save the Binary Relevance and Unified classifiers."""
+
 import argparse
 import json
 import time
 from pathlib import Path
+
+import config
 from src.tools.radical_dataset import RadicalDataset
-from src.training.classifier import Classifier
 from src.training.binary_relevance import BinaryRelevanceClassifier
+from src.training.classifier import Classifier
 from src.training.unified import UnifiedClassifier
+
 
 def train(
   classifier: Classifier,
@@ -17,6 +20,18 @@ def train(
   out_dir: Path,
   classifier_type: str
 ) -> None:
+  """Train a classifier and save its weights and training metadata.
+
+  Measures the training duration, saves the trained model weights, and
+  records the model configuration and training information in a JSON file.
+
+  Args:
+    classifier: The classifier instance to train.
+    train_ds: The dataset used to train the classifier.
+    val_ds: The dataset used to validate the classifier during training.
+    out_dir: Directory where the model weights and training log will be saved.
+    classifier_type: Name identifying the classifier architecture.
+  """
   print(f"Training {classifier_type} classifier")
 
   start = time.time()
@@ -59,6 +74,17 @@ def train_binary(
   val_ds: RadicalDataset,
   out_dir: Path
 ) -> None:
+  """Initialize and train a Binary Relevance classifier.
+
+  Sets the random seed, creates the classifier with the specified number
+  of labels, and delegates the training process to the train function.
+
+  Args:
+    n_labels: Number of radical labels to predict.
+    train_ds: The dataset used to train the classifier.
+    val_ds: The dataset used to validate the classifier.
+    out_dir: Directory where the model weights and training log will be saved.
+  """
   config.apply_seed()
   train(
     BinaryRelevanceClassifier(n_labels),
@@ -75,6 +101,17 @@ def train_unified(
   val_ds: RadicalDataset,
   out_dir: Path
 ) -> None:
+  """Initialize and train a Unified classifier.
+
+  Sets the random seed, creates the classifier with the specified number
+  of labels, and delegates the training process to the train function.
+
+  Args:
+    n_labels: Number of radical labels to predict.
+    train_ds: The dataset used to train the classifier.
+    val_ds: The dataset used to validate the classifier.
+    out_dir: Directory where the model weights and training log will be saved.
+  """
   config.apply_seed()
   train(
     UnifiedClassifier(n_labels),
@@ -91,11 +128,24 @@ def train_all(
   val_ds: RadicalDataset,
   out_dir: Path
 ) -> None:
+  """Train both Binary Relevance and Unified classifiers.
+
+  Args:
+    n_labels: Number of radical labels to predict.
+    train_ds: The dataset used to train the classifiers.
+    val_ds: The dataset used to validate the classifiers.
+    out_dir: Directory where the model weights and training logs will be saved.
+  """
   train_binary(n_labels, train_ds, val_ds, out_dir)
   train_unified(n_labels, train_ds, val_ds, out_dir)
 
 
 def main() -> None:
+  """Parse command-line arguments and run the selected training process.
+
+  Loads the training and validation datasets, determines the number of
+  radical labels, and trains the selected classifier architecture(s).
+  """
   parser = argparse.ArgumentParser()
   parser.add_argument("--model", choices=["all", config.BINARY, config.UNIFIED], default="all",
                       help="Type of classifier to train: unified, binary, or all")
@@ -111,9 +161,12 @@ def main() -> None:
   val_ds = RadicalDataset(split="val")
   n_labels = train_ds.n_radicals
 
-  if args.model == "all": train_all(n_labels, train_ds, val_ds, args.out)
-  elif args.model == config.UNIFIED: train_unified(n_labels, train_ds, val_ds, args.out)
-  elif args.model == config.BINARY: train_binary(n_labels, train_ds, val_ds, args.out)
+  if args.model == "all":
+    train_all(n_labels, train_ds, val_ds, args.out)
+  elif args.model == config.UNIFIED:
+    train_unified(n_labels, train_ds, val_ds, args.out)
+  elif args.model == config.BINARY:
+    train_binary(n_labels, train_ds, val_ds, args.out)
 
 
 if __name__ == "__main__":
